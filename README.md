@@ -19,7 +19,7 @@
 LeetTracker displays:
 	•	Problems solved (Easy, Medium, Hard)
 	•	Total problems solved
-	•	Acceptance rate
+	•	Total Submissions
 	•	Global ranking
 	•	Contribution points
 

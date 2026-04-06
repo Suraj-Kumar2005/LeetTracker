@@ -33,12 +33,14 @@ document.addEventListener("DOMContentLoaded",function(){
         if(hardProgressCircle){
             hardProgressCircle.style.setProperty("--progress-degree", `${hardPercent}%`);
         }
-
+        const totalSubmissionsAll = data.totalSubmissions
+        ?.find(item => item.difficulty === "All")
+        ?.submissions || 0;
         const cardsData = [
             { label: "Total Solved", value: data.totalSolved },
-            { label: "Acceptance Rate", value: data.acceptanceRate },
+            { label: "Total Submissions", value: totalSubmissionsAll },
             { label: "Ranking", value: data.ranking },
-            { label: "Contribution Points", value: data.contributionPoints }
+            { label: "Contribution Points", value: data.contributionPoint }
         ];
 
         cardStatsContainer.innerHTML = cardsData.map(item => {
@@ -57,7 +59,7 @@ document.addEventListener("DOMContentLoaded",function(){
             alert("Username should not be empty");
             return false;
         }
-        const regex=/^[A-Za-z0-9_-]{1,15}$/;
+        const regex=/^[A-Za-z0-9_-]{1,20}$/;
         const isMatching=regex.test(username);
         if(!isMatching){
             alert("Invalid Username");
@@ -67,15 +69,16 @@ document.addEventListener("DOMContentLoaded",function(){
     }
 
     async function fetchUserDetails(username){
-        const url=`https://leetcode-stats-api.herokuapp.com/${username}`
+        const url=`https://leetcode-api-faisalshohag.vercel.app/${username}`
         searchButton.textContent="Searching...";
         searchButton.disabled=true;
         try{
             const response=await fetch(url);
             if(!response.ok){
-                throw new Error("Unable to fetch the User details");
+                throw new Error(`Error ${response.status}: Unable to fetch user details`);
             }
             const data=await response.json();
+            console.log(data);
             if(!data || data.status==="error" || data.message==="User not found" || data.totalSolved===undefined){
                 statsContainer.innerHTML = `
                     <div style="margin-top:12px; padding:10px 14px; border-radius:6px; background:#e8eefc; color:#1f3a8a; border:1px solid #bfcdfa; text-align:center; font-weight:600;">
